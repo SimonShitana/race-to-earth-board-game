@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race To Earth - Educational Board Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#home" class="brand-btn">MIND FUSION</a>
+            <div class="social-icons">
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="steam-btn" onclick="scrollToSection('cta')"><i class="fab fa-steam"></i> PRE-ORDER NOW</button>
+        </div>
+    </header>
+
+    <nav class="side-nav">
+        <div class="dot active" data-target="home"><span class="tooltip">Introduction</span></div>
+        <div class="dot" data-target="overview"><span class="tooltip">Game Overview</span></div>
+        <div class="dot" data-target="rules"><span class="tooltip">Gameplay Mechanics</span></div>
+        <div class="dot" data-target="components"><span class="tooltip">3D Specifications</span></div>
+        <div class="dot" data-target="trailer"><span class="tooltip">Teaser Storyboard</span></div>
+    </nav>
+
+    <section id="home" class="hero-container full-screen">
+        <div class="bg-logo-watermark"></div>
+
+        <div class="hero-center">
+            <button class="launch-game-btn" id="openModalBtn">
+                <i class="fas fa-rocket"></i> START GAME
+            </button>
+        </div>
+        <button class="scroll-down-btn" onclick="scrollToSection('overview')"><i class="fas fa-chevron-down"></i></button>
+    </section>
+
+    <div class="modal-overlay" id="playerModal">
+        <div class="modal-box">
+            <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+            <div class="modal-header">
+                <span class="zonal-indicator">DOCKING BAY REGISTRATION</span>
+                <h3>MANIFEST YOUR CREW</h3>
+                <p>Configure coordinates for 2 to 4 players before space deployment.</p>
+            </div>
+            <form id="setupForm" class="modal-form">
+                <div class="player-input-group border-blue">
+                    <label><i class="fas fa-user-astronaut" style="color: #0000FF;"></i> Player 1 Name (Blue - Neptune)</label>
+                    <input type="text" placeholder="Enter Pilot Name..." required>
+                </div>
+                <div class="player-input-group border-red">
+                    <label><i class="fas fa-user-astronaut" style="color: #FF0000;"></i> Player 2 Name (Red - Pluto)</label>
+                    <input type="text" placeholder="Enter Pilot Name..." required>
+                </div>
+                <div class="player-input-group border-green">
+                    <label><i class="fas fa-user-astronaut" style="color: #22B573;"></i> Player 3 Name (Green - Uranus) <span class="optional-tag">(Optional)</span></label>
+                    <input type="text" placeholder="Leave empty if absent...">
+                </div>
+                <div class="player-input-group border-gold">
+                    <label><i class="fas fa-user-astronaut" style="color: #FFD700;"></i> Player 4 Name (Yellow - Saturn) <span class="optional-tag">(Optional)</span></label>
+                    <input type="text" placeholder="Leave empty if absent...">
+                </div>
+                <button type="submit" class="initiate-btn">INITIATE LAUNCH PROTOCOL</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="earth-horizon"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

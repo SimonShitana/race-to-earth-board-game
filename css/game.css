@@ -1,0 +1,716 @@
+/* Core Game Dashboard Structural Styling Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    user-select: none;
+}
+
+body {
+    background-color: #0A0A2E; /* Deep Space Blue */
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Top Navigation HUD Panel Layout */
+.hud-top {
+    height: 70px;
+    background: rgba(10, 10, 46, 0.75);
+    border-bottom: 1px solid rgba(0, 0, 255, 0.35); /* Electric Blue Line */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.project-title {
+    font-size: 18px;
+    letter-spacing: 4px;
+    font-weight: 400;
+    text-shadow: 0 0 10px rgba(0, 149, 255, 0.6);
+}
+
+.system-status {
+    font-size: 9px;
+    color: #00FF00; /* Neon Green */
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: #00FF00;
+    border-radius: 50%;
+    animation: signalPulse 1.5s infinite linear;
+}
+
+.turn-announcer {
+    text-align: center;
+    background: rgba(0, 0, 255, 0.15);
+    border: 1px solid rgba(0, 0, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 6px 30px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 8px rgba(0, 0, 255, 0.2);
+}
+
+.small-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.4);
+    display: block;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.current-pilot {
+    font-size: 15px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.deck-counters {
+    font-size: 11px;
+    letter-spacing: 1px;
+    display: flex;
+    gap: 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Operational Grid Frame Framework */
+.game-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    position: relative;
+    z-index: 1;
+    height: calc(100vh - 70px);
+}
+
+/* Control Column Module Styles */
+.control-panel {
+    background: rgba(5, 5, 25, 0.45);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.panel-box {
+    background: rgba(10, 10, 46, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.text-center { text-align: center; }
+
+.zonal-indicator {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #22B573; /* Growth Green */
+    display: block;
+    margin-bottom: 5px;
+}
+
+.panel-box h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+.panel-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* DECREASED SIZE: Spinning Wheel Components optimized downwards */
+.wheel-wrapper {
+    position: relative;
+    width: 125px;       /* Decreased from 180px */
+    height: 125px;      /* Decreased from 180px */
+    margin: 0 auto 20px auto;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    color: #FFFFFF;
+    font-size: 20px;    /* Downscaled appropriately */
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+}
+
+.wheel-element {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #0A0A2E; /* Adjusted slightly thinner for smaller scale */
+    box-shadow: 0 0 20px rgba(0, 0, 255, 0.3), inset 0 0 15px rgba(0,0,0,0.5);
+    transition: transform 3.5s cubic-bezier(0.1, 0.8, 0.1, 1);
+}
+
+.segment {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    left: 50%;
+    top: 50%;
+    transform-origin: 0% 0%;
+    transform: rotate(var(--deg)) skew(45deg);
+    border: 1px solid rgba(10, 10, 46, 0.2);
+}
+
+.seg-label {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    transform: skew(-45deg) rotate(22.5deg);
+    font-size: 10px;      /* Downscaled font to prevent overflow within small sectors */
+    font-weight: bold;
+    color: #FFFFFF;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* Segment color mappings from chromatic palette specs */
+.segment-1 { background-color: #FF0000; } 
+.segment-2 { background-color: #FF8C00; } 
+.segment-3 { background-color: #FFD700; } 
+.segment-4 { background-color: #22B573; } 
+.segment-5 { background-color: #0000FF; } 
+.segment-6 { background-color: #FF69B4; } 
+.segment-7 { background-color: #8A2BE2; } 
+.segment-8 { background-color: #111111; } 
+
+.action-btn {
+    width: 100%;
+    background: rgba(0, 255, 0, 0.03);
+    border: 1px solid #00FF00;
+    color: #00FF00;
+    padding: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.action-btn:hover:not(:disabled) {
+    background: #00FF00;
+    color: #0A0A2E;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+}
+
+.action-btn:disabled {
+    border-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.2);
+    background: transparent;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Interactive Card Elements Layout */
+.trivia-card-box {
+    border-color: rgba(0, 0, 255, 0.5);
+    box-shadow: 0 0 25px rgba(0, 0, 255, 0.15);
+    animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-category-tag {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #FFD700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px rgba(255, 213, 0, 0.4);
+}
+
+.trivia-card-box h4 {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.trivia-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-node {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    color: #FFFFFF;
+    transition: all 0.25s ease;
+}
+
+.option-node:hover {
+    background: rgba(0, 0, 255, 0.18);
+    border-color: #0012FF;
+    box-shadow: inset 0 0 10px rgba(0, 0, 255, 0.2);
+    transform: translateX(4px);
+}
+
+.hidden { display: none !important; }
+
+/* Map Canvas Layout Engine */
+.map-board {
+    position: relative;
+    background: radial-gradient(circle at center, rgba(17, 17, 78, 0.25) 0%, rgba(10, 10, 46, 0.95) 90%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    padding: 25px;       /* Reduced slightly to free up structural viewport capacity */
+    gap: 45px;          /* Adjusted gap balancing constraints */
+}
+
+/* Central Destination Space Core */
+.earth-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.earth-sphere {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #0d2b45;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 149, 255, 0.55), inset -12px -12px 25px rgba(0,0,0,0.75);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.earth-continents {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Blue_Marble_2002_geomap.jpg/1024px-Blue_Marble_2002_geomap.jpg');
+    background-size: cover;
+    animation: mapRotate 12s infinite linear;
+    opacity: 0.85;
+}
+
+.core-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+/* Quadrant Arrangements */
+.faction-quadrant {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+    transition: opacity 0.4s ease;
+}
+
+.blue-quadrant   { flex-direction: column; justify-content: flex-start; align-items: flex-start; }
+.red-quadrant    { flex-direction: column; justify-content: flex-start; align-items: flex-end; }
+.green-quadrant  { flex-direction: column-reverse; justify-content: flex-start; align-items: flex-start; }
+.yellow-quadrant { flex-direction: column-reverse; justify-content: flex-start; align-items: flex-end; }
+
+/* Player Station Bases */
+.launch-base-station {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.green-quadrant .launch-base-station,
+.yellow-quadrant .launch-base-station { margin-bottom: 0; margin-top: 12px; }
+
+.base-name {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+}
+
+.astronaut-pad {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    position: relative;
+    border: 2px dashed rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
+}
+
+/* Color Palette Swatches */
+.color-blue   { background: rgba(0, 0, 255, 0.12); border-color: #0000FF; color: #0000FF; }
+.color-red    { background: rgba(255, 0, 0, 0.12); border-color: #FF0000; color: #FF0000; }
+.color-green  { background: rgba(34, 181, 115, 0.12); border-color: #22B573; color: #22B573; }
+.color-yellow { background: rgba(255, 215, 0, 0.12); border-color: #FFD700; color: #FFD700; }
+
+/* Symmetrical Board Path Tracks Matrix */
+.movement-track {
+    display: flex;
+    gap: 8px;            /* Increased structural gap separation spacing */
+    width: 100%;
+}
+.red-quadrant .movement-track,
+.yellow-quadrant .movement-track { flex-direction: row-reverse; }
+
+/* INCREASED SIZE SPECIFICATION: Amplified block scaling parameters */
+.track-node {
+    flex: 1;
+    padding: 10px 0;    /* Added active vertical box stretching padding */
+    min-height: 58px;   /* Set forced robust floor minimum block height */
+    background: rgba(10, 10, 46, 0.55);
+    border: 2px solid rgba(0, 0, 255, 0.35); /* Thicker high-contrast vector lines */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 6px; /* Softer card rounded edge profile */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 0 6px rgba(255,255,255,0.03); /* Enhanced floating elevation drop shadow */
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.node-num {
+    font-size: 10px;     /* Scaled up identifier text readability */
+    font-weight: bold;
+    font-family: monospace;
+    color: rgba(255, 255, 255, 0.4);
+    position: absolute;
+    top: 4px;
+    left: 6px;
+}
+
+.node-icon {
+    font-size: 15px;     /* Scaled up icon parameters inside nodes */
+    margin-top: 6px;
+}
+
+/* Tile Modifiers */
+.node-hazard   { border-color: rgba(255, 215, 0, 0.6); background: rgba(255, 215, 0, 0.03); } 
+.node-hazard i { color: #FFD700; filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.4)); }
+.node-boost    { border-color: rgba(0, 255, 0, 0.6); background: rgba(0, 255, 0, 0.03); } 
+.node-boost i  { color: #00FF00; filter: drop-shadow(0 0 4px rgba(0, 255, 0, 0.4)); }
+
+/* Core Final Approach Lanes */
+.approach-lane {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;            /* Increased approach lane gaps */
+    width: calc(10% - 1px);
+    margin-top: 8px;
+}
+.blue-quadrant .approach-lane   { margin-left: auto; }
+.red-quadrant .approach-lane    { margin-right: auto; }
+.green-quadrant .approach-lane  { margin-left: auto; margin-top: 0; margin-bottom: 8px; flex-direction: column-reverse; }
+.yellow-quadrant .approach-lane { margin-right: auto; margin-top: 0; margin-bottom: 8px; flex-direction: column-reverse; }
+
+/* INCREASED SIZE SPECIFICATION: Final Approach blocks scaled proportionally */
+.approach-node {
+    min-height: 58px;   /* Matches track-node vertical layout footprints */
+    background: rgba(255, 255, 255, 0.02);
+    border: 2px dashed rgba(255, 255, 255, 0.25); /* Distinctive vector borders */
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;    /* Scaled up path text labels */
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Translocation Piece Elements */
+.token-pawn {
+    width: 28px;        /* Increased size to perfectly balance large spaces */
+    height: 28px;       /* Increased size to perfectly balance large spaces */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;    /* Scaled icon inside the pawn */
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+    position: absolute;
+    z-index: 60;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.token-p1 { background: #0000FF; border: 2px solid #FFFFFF; box-shadow: 0 0 14px #0000FF; }
+.token-p2 { background: #FF0000; border: 2px solid #FFFFFF; box-shadow: 0 0 14px #FF0000; }
+.token-p3 { background: #22B573; border: 2px solid #FFFFFF; box-shadow: 0 0 14px #22B573; }
+.token-p4 { background: #FFD700; border: 2px solid #0A0A2E; box-shadow: 0 0 14px #FFD700; color: #0A0A2E; }
+
+/* Structural Animations */
+@keyframes signalPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(0, 255, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0); }
+}
+
+@keyframes mapRotate {
+    0% { background-position: 0px 0px; }
+    100% { background-position: 2048px 0px; }
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(15px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* =========================================================================
+   Glassmorphism Modal System Styling
+   ========================================================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 5, 20, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.modal-window {
+    background: rgba(10, 10, 46, 0.75);
+    border: 1px solid rgba(0, 149, 255, 0.3);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    width: 420px;
+    max-width: 90%;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 
+                inset 0 0 20px rgba(0, 149, 255, 0.15);
+    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+/* Internal Glow Strip Accent */
+.modal-glow-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #0012FF, #00FF00, #FFD700, #FF0000);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+}
+
+.modal-indicator {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.modal-close-x {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.modal-close-x:hover {
+    color: #FF0000;
+}
+
+/* Feature Icon Frame */
+.modal-icon-frame {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(0, 149, 255, 0.1);
+    border: 1px solid rgba(0, 149, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    font-size: 24px;
+    color: #00FF00;
+    transition: all 0.3s ease;
+}
+
+.modal-window h3 {
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.modal-window p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.modal-confirm-btn {
+    background: rgba(0, 149, 255, 0.05);
+    border-color: #0012FF;
+    color: #0012FF;
+}
+
+.modal-confirm-btn:hover:not(:disabled) {
+    background: #0012FF;
+    color: #FFFFFF;
+    box-shadow: 0 0 20px rgba(0, 18, 255, 0.6);
+}
+
+/* Theme Dynamic Adaptations */
+.modal-variant-success .modal-icon-frame { color: #00FF00; border-color: #00FF00; background: rgba(0,255,0,0.1); }
+.modal-variant-success h3 { text-shadow: 0 0 10px rgba(0,255,0,0.4); }
+.modal-variant-success .modal-confirm-btn { border-color: #00FF00; color: #00FF00; }
+.modal-variant-success .modal-confirm-btn:hover { background: #00FF00; color: #0A0A2E; box-shadow: 0 0 20px #00FF00; }
+
+.modal-variant-danger .modal-icon-frame { color: #FF0000; border-color: #FF0000; background: rgba(255,0,0,0.1); }
+.modal-variant-danger h3 { text-shadow: 0 0 10px rgba(255,0,0,0.4); }
+.modal-variant-danger .modal-confirm-btn { border-color: #FF0000; color: #FF0000; }
+.modal-variant-danger .modal-confirm-btn:hover { background: #FF0000; color: #FFFFFF; box-shadow: 0 0 20px #FF0000; }
+
+.modal-variant-warning .modal-icon-frame { color: #FFD700; border-color: #FFD700; background: rgba(255,215,0,0.1); }
+.modal-variant-warning h3 { text-shadow: 0 0 10px rgba(255,215,0,0.4); }
+.modal-variant-warning .modal-confirm-btn { border-color: #FFD700; color: #FFD700; }
+.modal-variant-warning .modal-confirm-btn:hover { background: #FFD700; color: #0A0A2E; box-shadow: 0 0 20px #FFD700; }
+
+@keyframes modalSlideUp {
+    from { transform: translateY(30px) scale(0.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* =========================================================================
+   CENTRAL REAL EARTH ENGINE SPHERE
+   ========================================================================= */
+.earth-center-station {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    height: 160px;
+    z-index: 10;
+}
+
+/* Realistic Textured Earth Globe Layer */
+.earth-sphere {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/cb/The_Blue_Marble_%28remastered%29.jpg');
+    background-size: cover;
+    background-repeat: repeat-x;
+    box-shadow: 
+        inset -20px -20px 40px rgba(0, 0, 0, 0.85), /* Space shadow occlusion */
+        inset 10px 10px 25px rgba(255, 255, 255, 0.15); /* Sun reflection glint */
+
+}
+
+/* Volumetric Atmospheric Glow Overlays */
+.atmosphere-glow {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 30px rgba(0, 140, 255, 0.45); /* Ozone layer ray projection */
+    z-index: -1;
+}
+
+/* Continuous Axial Earth Spin Core Loop */
+@keyframes spinEarthGlobe {
+    0% {
+        background-position: 0px 0px;
+    }
+    100% {
+        background-position: 320px 0px; /* Moves horizontally for an illusion of 3D rotation */
+    }
+}

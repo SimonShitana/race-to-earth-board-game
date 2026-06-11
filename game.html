@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race To Earth - Galaxy Command Desk</title>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Sci-fi HUD Home Button Custom Core Matrix */
+        .hud-home-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid #00FFFF;
+            color: #00FFFF;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: monospace;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .hud-home-link:hover {
+            background: #00FFFF;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .hud-home-link i {
+            font-size: 14px;
+            transition: transform 0.2s ease;
+        }
+
+        .hud-home-link:hover i {
+            transform: scale(1.1);
+        }
+
+        /* Ensure clean alignment inside the left HUD container */
+        .hud-left {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hud-top">
+        <div class="hud-left">
+            <a href="index.html" class="hud-home-link" title="Abort Session & Abort to Main Menu">
+                <i class="fas fa-home"></i> HOME
+            </a>
+            <div>
+                <span class="system-status"><span class="pulse-dot"></span> SYSTEM ACTIVE</span>
+                <h1 class="project-title" style="margin: 0;">RACE TO EARTH</h1>
+            </div>
+        </div>
+        <div class="hud-center">
+            <div class="turn-announcer">
+                <span class="small-label">CURRENT INITIATIVE</span>
+                <div id="activePlayerDisplay" class="current-pilot">LOADING MANIFEST...</div>
+            </div>
+        </div>
+        <div class="hud-right">
+            <div class="deck-counters">
+                <span><i class="fas fa-layer-group" style="color: #00FF00;"></i> TRIVIA: SECURE</span>
+                <span><i class="fas fa-exclamation-triangle" style="color: #FF0000;"></i> COMMAND: SHUFFLED</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="game-container">
+        
+        <section class="control-panel">
+            <div class="panel-box text-center">
+                <span class="zonal-indicator">DECISION DEPLOYMENT</span>
+                <h3>SECTOR SELECTION WHEEL</h3>
+                <p class="panel-desc">Spin the high-precision 8-segment array to isolate your category coordinate.</p>
+                
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer"><i class="fas fa-caret-down"></i></div>
+                    <div id="spinningWheel" class="wheel-element">
+                        <div class="segment segment-1" style="--deg: 0deg;"><span class="seg-label">1</span></div>
+                        <div class="segment segment-2" style="--deg: 45deg;"><span class="seg-label">2</span></div>
+                        <div class="segment segment-3" style="--deg: 90deg;"><span class="seg-label">3</span></div>
+                        <div class="segment segment-4" style="--deg: 135deg;"><span class="seg-label">4</span></div>
+                        <div class="segment segment-5" style="--deg: 180deg;"><span class="seg-label">5</span></div>
+                        <div class="segment segment-6" style="--deg: 225deg;"><span class="seg-label">6</span></div>
+                        <div class="segment segment-7" style="--deg: 270deg;"><span class="seg-label">7</span></div>
+                        <div class="segment segment-8" style="--deg: 315deg;"><span class="seg-label">8</span></div>
+                    </div>
+                </div>
+
+                <button id="spinBtn" class="action-btn spin-action">ENGAGE ROTATION PIN</button>
+            </div>
+
+            <div id="triviaBox" class="panel-box trivia-card-box hidden">
+                <div class="card-category-tag" id="categoryTag">CATEGORY SECURED</div>
+                <h4 id="questionText">Awaiting structural authorization transmission matrix data...</h4>
+                <div class="trivia-options" id="optionsContainer">
+                </div>
+            </div>
+        </section>
+
+        <section class="map-board" id="boardCanvas">
+            
+            <div class="earth-center-station">
+                <div class="earth-sphere"></div>
+                <div class="atmosphere-glow"></div>
+            </div>
+
+            <div class="faction-quadrant blue-quadrant" id="quad-container-1">
+                <div class="launch-base-station">
+                    <div class="astronaut-pad color-blue" id="p1-launch"></div>
+                    <span class="base-name" id="name-p1">BLUE PILOT</span>
+                </div>
+                <div class="movement-track" id="track-p1"></div>
+                <div class="approach-lane" id="approach-p1"></div>
+            </div>
+
+            <div class="faction-quadrant red-quadrant" id="quad-container-2">
+                <div class="launch-base-station">
+                    <div class="astronaut-pad color-red" id="p2-launch"></div>
+                    <span class="base-name" id="name-p2">RED PILOT</span>
+                </div>
+                <div class="movement-track" id="track-p2"></div>
+                <div class="approach-lane" id="approach-p2"></div>
+            </div>
+
+            <div class="faction-quadrant green-quadrant" id="quad-container-3">
+                <div class="launch-base-station">
+                    <div class="astronaut-pad color-green" id="p3-launch"></div>
+                    <span class="base-name" id="name-p3">GREEN PILOT</span>
+                </div>
+                <div class="movement-track" id="track-p3"></div>
+                <div class="approach-lane" id="approach-p3"></div>
+            </div>
+
+            <div class="faction-quadrant yellow-quadrant" id="quad-container-4">
+                <div class="launch-base-station">
+                    <div class="astronaut-pad color-yellow" id="p4-launch"></div>
+                    <span class="base-name" id="name-p4">YELLOW PILOT</span>
+                </div>
+                <div class="movement-track" id="track-p4"></div>
+                <div class="approach-lane" id="approach-p4"></div>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="customModal" class="modal-overlay hidden">
+        <div class="modal-window">
+            <div class="modal-glow-border"></div>
+            <div class="modal-header">
+                <span class="modal-indicator"><span class="pulse-dot"></span> BROADCAST INCOMING</span>
+                <button id="modalCloseX" class="modal-close-x">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="modalIconContainer" class="modal-icon-frame">
+                    <i id="modalIcon" class="fas fa-info-circle"></i>
+                </div>
+                <h3 id="modalTitle">TRANSMISSION ESTABLISHED</h3>
+                <p id="modalMessage">Awaiting systemic synchronization telemetry criteria data parameters...</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalActionBtn" class="action-btn modal-confirm-btn">ACKNOWLEDGE MATRIX</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="audio-resource-deck" style="display: none !important; visibility: hidden !important;">
+        <audio id="audio-welcome" src="welcome.mp3" preload="auto"></audio>
+        <audio id="audio-decision-time" src="decision time.mp3" preload="auto"></audio>
+        <audio id="audio-correct" src="correct.mp3" preload="auto"></audio>
+        <audio id="audio-wrong" src="wrong.mp3" preload="auto"></audio>
+        <audio id="audio-penalty" src="penalty.mp3" preload="auto"></audio>
+        <audio id="audio-meteor" src="meteor.mp3" preload="auto"></audio>
+        <audio id="audio-victory" src="victory.mp3" preload="auto"></audio>
+        <audio id="audio-victory-voice" src="victory voice.mp3" preload="auto"></audio>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
